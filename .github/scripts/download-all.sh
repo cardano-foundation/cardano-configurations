@@ -6,7 +6,7 @@ CARDANO_CONFIG_URL=$1
 CARDANO_NETWORK=$2
 STORED_AS=${3:-$CARDANO_NETWORK}
 
-CARDANO_CONFIG_OVERRIDE='.ByronGenesisFile = "../genesis/byron.json" | .ShelleyGenesisFile = "../genesis/shelley.json" | .AlonzoGenesisFile = "../genesis/alonzo.json" | .ConwayGenesisFile = "../genesis/conway.json" | .ConwayGenesisFile = "../genesis/conway.json"'
+CARDANO_CONFIG_OVERRIDE='.ByronGenesisFile = "../genesis/byron.json" | .ShelleyGenesisFile = "../genesis/shelley.json" | .AlonzoGenesisFile = "../genesis/alonzo.json" | .ConwayGenesisFile = "../genesis/conway.json" | .ConwayGenesisFile = "../genesis/conway.json" | .DijkstraGenesisFile = "../genesis/dijkstra.json"'
 DB_SYNC_CONFIG_OVERRIDE='.NodeConfigFile = "../cardano-node/config.json"'
 
 function get_if_new() {
