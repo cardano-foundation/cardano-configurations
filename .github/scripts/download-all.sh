@@ -6,7 +6,20 @@ CARDANO_CONFIG_URL=$1
 CARDANO_NETWORK=$2
 STORED_AS=${3:-$CARDANO_NETWORK}
 
-CARDANO_CONFIG_OVERRIDE='.ByronGenesisFile = "../genesis/byron.json" | .ShelleyGenesisFile = "../genesis/shelley.json" | .AlonzoGenesisFile = "../genesis/alonzo.json" | .ConwayGenesisFile = "../genesis/conway.json" | .DijkstraGenesisFile = "../genesis/dijkstra.json"'
+CARDANO_CONFIG_OVERRIDE='
+  def update_genesis:
+    (if has("ByronGenesisFile") then .ByronGenesisFile = "../genesis/byron.json" else . end) |
+    (if has("ShelleyGenesisFile") then .ShelleyGenesisFile = "../genesis/shelley.json" else . end) |
+    (if has("AlonzoGenesisFile") then .AlonzoGenesisFile = "../genesis/alonzo.json" else . end) |
+    (if has("ConwayGenesisFile") then .ConwayGenesisFile = "../genesis/conway.json" else . end) |
+    (if has("DijkstraGenesisFile") then .DijkstraGenesisFile = "../genesis/dijkstra.json" else . end);
+
+  if (.Configuration? | type) == "object" and (.Configuration | has("Protocol")) then
+    .Configuration.Protocol |= update_genesis
+  else
+    update_genesis
+  end
+'
 DB_SYNC_CONFIG_OVERRIDE='.NodeConfigFile = "../cardano-node/config.json"'
 
 function get_if_new() {
